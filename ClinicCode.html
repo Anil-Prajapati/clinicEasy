@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinicEase Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body.light {
+            background-color: #f3f4f6;
+            color: #111827;
+        }
+
+        body.dark {
+            background-color: #111827;
+            color: #f9fafb;
+        }
+
+        body.blue {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+        }
+
+        .card-light {
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+
+        .card-dark {
+            background: #1f2937;
+            border: 1px solid #374151;
+        }
+
+        .card-blue {
+            background: white;
+            border: 1px solid #bfdbfe;
+        }
+
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-box {
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .login-left {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 60px 40px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .login-left h1 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+
+        .login-left p {
+            color: #bfdbfe;
+            margin-bottom: 30px;
+        }
+
+        .login-features {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .login-right {
+            padding: 60px 40px;
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .login-right h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background: #1d4ed8;
+        }
+
+        .demo-credentials {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .demo-credentials p {
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .theme-switcher {
+            margin-top: 20px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .theme-btn {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-btn.light {
+            background: #e5e7eb;
+        }
+
+        .theme-btn.dark {
+            background: #374151;
+        }
+
+        .theme-btn.blue {
+            background: #2563eb;
+        }
+
+        .dashboard {
+            display: none;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 260px;
+            padding: 24px;
+            transition: transform 0.3s;
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+
+        .sidebar-light {
+            background: white;
+            border-right: 1px solid #e5e7eb;
+        }
+
+        .sidebar-dark {
+            background: #1f2937;
+            border-right: 1px solid #374151;
+        }
+
+        .sidebar-blue {
+            background: #1e3a8a;
+            color: white;
+        }
+
+        .sidebar h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-role {
+            font-size: 13px;
+            opacity: 0.7;
+            margin-bottom: 30px;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            margin-bottom: 4px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            width: 100%;
+            text-align: left;
+            font-size: 14px;
+            background: transparent;
+        }
+
+        .menu-item:hover {
+            background: rgba(37, 99, 235, 0.1);
+        }
+
+        .menu-item.active {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main-content {
+            margin-left: 260px;
+            transition: margin-left 0.3s;
+        }
+
+        .main-content.expanded {
+            margin-left: 0;
+        }
+
+        .header {
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-toggle {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            padding: 10px 16px 10px 40px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            width: 320px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.5;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 16px;
+            height: 16px;
+            background: #ef4444;
+            border-radius: 50%;
+            font-size: 10px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: #ef4444;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .content {
+            padding: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 12px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+
+        .stat-change {
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 24px;
+        }
+
+        .content-card {
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-card h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .appointment-item,
+        .patient-item {
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .badge-info {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            font-weight: 600;
+            opacity: 0.7;
+        }
+
+        .btn-primary {
+            padding: 10px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .doctor-card {
+            padding: 24px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .doctor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 32px;
+            margin: 0 auto 16px;
+        }
+
+        .patient-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .content-grid,
+            .patient-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box input {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body class="light">
+    <div id="loginPage" class="login-container">
+        <div class="login-box card-light">
+            <div class="login-left">
+                <h1>🏥 ClinicEase</h1>
+                <p>Complete Healthcare Management Solution</p>
+                <div class="login-features">
+                    <div class="feature-item">
+                        <span>📊</span>
+                        <span>Real-time Patient Monitoring</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>📅</span>
+                        <span>Smart Appointment Scheduling</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>📋</span>
+                        <span>Digital Medical Records</span>
+                    </div>
+                </div>
+            </div>
+            <div class="login-right">
+                <h2>Welcome Back</h2>
+                <form id="loginForm" onsubmit="return handleLogin(event)">
+                    <div class="form-group">
+                        <label>Username</label>
+                        <input type="text" id="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="password" placeholder="Enter password" required>
+                    </div>
+                    <button type="submit" class="btn-login">Sign In</button>
+                </form>
+                <div class="demo-credentials card-light">
+                    <p style="font-weight: 600; margin-bottom: 12px;">Demo Credentials:</p>
+                    <p><strong>Admin:</strong> admin / admin123</p>
+                    <p><strong>Doctor:</strong> doctor / doctor123</p>
+                    <p><strong>Patient:</strong> patient / patient123</p>
+                </div>
+                <div class="theme-switcher">
+                    <button type="button" class="theme-btn light" onclick="changeTheme('light')"
+                        title="Light Mode"></button>
+                    <button type="button" class="theme-btn dark" onclick="changeTheme('dark')"
+                        title="Dark Mode"></button>
+                    <button type="button" class="theme-btn blue" onclick="changeTheme('blue')"
+                        title="Blue Mode"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="dashboardPage" class="dashboard">
+        <div id="sidebar" class="sidebar sidebar-light">
+            <h1>🏥 ClinicEase</h1>
+            <p class="sidebar-role" id="userRole">Admin Panel</p>
+            <nav id="menuNav"></nav>
+        </div>
+
+        <div id="mainContent" class="main-content">
+            <div class="header card-light">
+                <div class="header-left">
+                    <button class="menu-toggle" onclick="toggleSidebar()">☰</button>
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" placeholder="Search patients, appointments...">
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="theme-switcher">
+                        <button type="button" class="theme-btn light" onclick="changeTheme('light')"></button>
+                        <button type="button" class="theme-btn dark" onclick="changeTheme('dark')"></button>
+                        <button type="button" class="theme-btn blue" onclick="changeTheme('blue')"></button>
+                    </div>
+                    <button class="notification-btn">
+                        🔔
+                        <span class="notification-badge">3</span>
+                    </button>
+                    <div class="user-info">
+                        <div>
+                            <div id="userName" style="font-weight: 600; font-size: 14px;">User Name</div>
+                            <div id="userRoleHeader" style="font-size: 12px; opacity: 0.7;">Role</div>
+                        </div>
+                        <div class="user-avatar" id="userAvatar">A</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">🚪</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <div id="dashboardTab" class="tab-content active"></div>
+                <div id="appointmentsTab" class="tab-content"></div>
+                <div id="patientsTab" class="tab-content"></div>
+                <div id="doctorsTab" class="tab-content"></div>
+                <div id="inventoryTab" class="tab-content"></div>
+                <div id="settingsTab" class="tab-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const users = {
+            admin: { username: 'admin', password: 'admin123', role: 'Admin', name: 'Dr. Rajesh Kumar', email: 'admin@clinic.com' },
+            doctor: { username: 'doctor', password: 'doctor123', role: 'Doctor', name: 'Dr. Priya Sharma', email: 'priya@clinic.com' },
+            patient: { username: 'patient', password: 'patient123', role: 'Patient', name: 'Amit Verma', email: 'amit@email.com' }
+        };
+
+        const appointments = [
+            { id: 1, patient: 'Amit Verma', doctor: 'Dr. Priya Sharma', date: '2026-01-10', time: '10:00 AM', status: 'Scheduled', type: 'Checkup' },
+            { id: 2, patient: 'Sneha Patel', doctor: 'Dr. Priya Sharma', date: '2026-01-10', time: '11:30 AM', status: 'Scheduled', type: 'Follow-up' },
+            { id: 3, patient: 'Rahul Singh', doctor: 'Dr. Rajesh Kumar', date: '2026-01-10', time: '02:00 PM', status: 'Completed', type: 'Consultation' },
+            { id: 4, patient: 'Neha Gupta', doctor: 'Dr. Priya Sharma', date: '2026-01-11', time: '09:00 AM', status: 'Scheduled', type: 'Emergency' }
+        ];
+
+        const patients = [
+            { id: 1, name: 'Amit Verma', age: 35, gender: 'Male', phone: '+91 98765-43210', lastVisit: '2026-01-05', condition: 'Hypertension' },
+            { id: 2, name: 'Sneha Patel', age: 28, gender: 'Female', phone: '+91 98765-43211', lastVisit: '2026-01-07', condition: 'Diabetes' },
+            { id: 3, name: 'Rahul Singh', age: 42, gender: 'Male', phone: '+91 98765-43212', lastVisit: '2026-01-09', condition: 'Arthritis' },
+            { id: 4, name: 'Neha Gupta', age: 31, gender: 'Female', phone: '+91 98765-43213', lastVisit: '2026-01-08', condition: 'Asthma' }
+        ];
+
+        const doctors = [
+            { id: 1, name: 'Dr. Priya Sharma', specialization: 'Cardiologist', experience: '12 years', patients: 145, availability: 'Available' },
+            { id: 2, name: 'Dr. Rajesh Kumar', specialization: 'General Physician', experience: '15 years', patients: 230, availability: 'Available' },
+            { id: 3, name: 'Dr. Anjali Desai', specialization: 'Pediatrician', experience: '8 years', patients: 98, availability: 'On Leave' }
+        ];
+
+        const medicines = [
+            { id: 1, name: 'Paracetamol 500mg', stock: 250, price: 2.5, category: 'Painkiller' },
+            { id: 2, name: 'Amoxicillin 250mg', stock: 120, price: 8.0, category: 'Antibiotic' },
+            { id: 3, name: 'Aspirin 75mg', stock: 180, price: 1.5, category: 'Blood Thinner' },
+            { id: 4, name: 'Metformin 500mg', stock: 90, price: 5.0, category: 'Diabetes' }
+        ];
+
+        let currentUser = null;
+        let currentTheme = 'light';
+        let sidebarOpen = true;
+
+        // LOGIN HANDLER
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const usernameInput = document.getElementById('username').value.trim();
+            const passwordInput = document.getElementById('password').value.trim();
+
+            const user = Object.values(users).find(u =>
+                u.username === usernameInput && u.password === passwordInput
+            );
+
+            if (user) {
+                currentUser = user;
+                showDashboard();
+            } else {
+                alert('❌ Invalid Username or Password!');
+            }
+            
+            return false;
+        }
+
+        function showDashboard() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('dashboardPage').classList.add('active');
+
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userRoleHeader').textContent = currentUser.role;
+            document.getElementById('userRole').textContent = currentUser.role + ' Panel';
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0);
+
+            loadMenu();
+            loadDashboardContent();
+        }
+
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginPage').style.display = 'flex';
+            document.getElementById('dashboardPage').classList.remove('active');
+            document.getElementById('loginForm').reset();
+        }
+
+        function changeTheme(theme) {
+            currentTheme = theme;
+            document.body.className = theme;
+
+            document.querySelectorAll('.card-light, .card-dark, .card-blue').forEach(el => {
+                el.className = el.className.replace(/card-\w+/, 'card-' + theme);
+            });
+
+            document.querySelectorAll('.sidebar-light, .sidebar-dark, .sidebar-blue').forEach(el => {
+                el.className = 'sidebar sidebar-' + theme;
+            });
+
+            if (currentUser) {
+                loadDashboardContent();
+            }
+        }
+
+        function toggleSidebar() {
+            sidebarOpen = !sidebarOpen;
+            document.getElementById('sidebar').classList.toggle('hidden');
+            document.getElementById('mainContent').classList.toggle('expanded');
+        }
+
+        function loadMenu() {
+            const menuItems = currentUser.role === 'Admin' ? [
+                { id: 'dashboard', icon: '📊', label: 'Dashboard' },
+                { id: 'appointments', icon: '📅', label: 'Appointments' },
+                { id: 'patients', icon: '👥', label: 'Patients' },
+                { id: 'doctors', icon: '👨‍⚕️', label: 'Doctors' },
+                { id: 'inventory', icon: '💊', label: 'Inventory' },
+                { id: 'settings', icon: '⚙️', label: 'Settings' }
+            ] : currentUser.role === 'Doctor' ? [
+                { id: 'dashboard', icon: '📊', label: 'Dashboard' },
+                { id: 'appointments', icon: '📅', label: 'My Appointments' },
+                { id: 'patients', icon: '👥', label: 'My Patients' },
+                { id: 'settings', icon: '⚙️', label: 'Settings' }
+            ] : [
+                { id: 'dashboard', icon: '📊', label: 'Dashboard' },
+                { id: 'appointments', icon: '📅', label: 'My Appointments' },
+                { id: 'settings', icon: '⚙️', label: 'Settings' }
+            ];
+
+            const menuNav = document.getElementById('menuNav');
+            menuNav.innerHTML = menuItems.map(item => `
+                <button class="menu-item ${item.id === 'dashboard' ? 'active' : ''}" onclick="switchTab('${item.id}')">
+                    <span>${item.icon}</span>
+                    <span>${item.label}</span>
+                </button>
+            `).join('');
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId + 'Tab').classList.add('active');
+
+            document.querySelectorAll('.menu-item').forEach(item => item.classList.remove('active'));
+            event.target.closest('.menu-item').classList.add('active');
+
+            if (tabId === 'appointments') loadAppointments();
+            if (tabId === 'patients') loadPatients();
+            if (tabId === 'doctors') loadDoctors();
+            if (tabId === 'inventory') loadInventory();
+            if (tabId === 'settings') loadSettings();
+        }
+
+        function loadDashboardContent() {
+            const bgColor = currentTheme === 'dark' ? '#374151' : currentTheme === 'blue' ? '#eff6ff' : '#f9fafb';
+
+            document.getElementById('dashboardTab').innerHTML = `
+                <div class="stats-grid">
+                    <div class="stat-card card-${currentTheme}">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Total Patients</div>
+                                <div class="stat-value">1,234</div>
+                                <div class="stat-change" style="color: #10b981;">↑ 12% from last month</div>
+                            </div>
+                            <div class="stat-icon" style="background: #dbeafe; color: #2563eb;">👥</div>
+                        </div>
+                    </div>
+                    <div class="stat-card card-${currentTheme}">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Appointments Today</div>
+                                <div class="stat-value">42</div>
+                                <div class="stat-change" style="color: #2563eb;">8 pending confirmations</div>
+                            </div>
+                            <div class="stat-icon" style="background: #d1fae5; color: #10b981;">📅</div>
+                        </div>
+                    </div>
+                    <div class="stat-card card-${currentTheme}">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Revenue This Month</div>
+                                <div class="stat-value">₹2.4L</div>
+                                <div class="stat-change" style="color: #10b981;">↑ 8% from last month</div>
+                            </div>
+                            <div class="stat-icon" style="background: #fae8ff; color: #a855f7;">💰</div>
+                        </div>
+                    </div>
+                    <div class="stat-card card-${currentTheme}">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-label">Active Doctors</div>
+                                <div class="stat-value">15</div>
+                                <div class="stat-change" style="color: #f59e0b;">2 on leave today</div>
+                            </div>
+                            <div class="stat-icon" style="background: #fed7aa; color: #ea580c;">👨‍⚕️</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <div class="content-card card-${currentTheme}">
+                        <h3>Today's Appointments</h3>
+                        ${appointments.filter(a => a.date === '2026-01-10').map(apt => `
+                            <div class="appointment-item" style="background: ${bgColor};">
+                                <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                    <div>
+                                        <div style="font-size: 13px; opacity: 0.7;">${apt.doctor}</div>
+                                    </div>
+                                    <span class="badge ${apt.status === 'Completed' ? 'badge-success' : 'badge-info'}">${apt.status}</span>
+                                </div>
+                                <div style="font-size: 13px; opacity: 0.7;">
+                                    🕐 ${apt.time} • ${apt.type}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="content-card card-${currentTheme}">
+                        <h3>Recent Patients</h3>
+                        ${patients.slice(0, 4).map(patient => `
+                            <div class="patient-item" style="background: ${bgColor};">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="display: flex; align-items: center; gap: 12px;">
+                                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold;">
+                                            ${patient.name.charAt(0)}
+                                        </div>
+                                        <div>
+                                            <div style="font-weight: 600;">${patient.name}</div>
+                                            <div style="font-size: 13px; opacity: 0.7;">${patient.age} years • ${patient.gender}</div>
+                                        </div>
+                                    </div>
+                                    <div style="text-align: right;">
+                                        <div style="font-size: 12px; opacity: 0.7;">Last Visit</div>
+                                        <div style="font-size: 13px; font-weight: 500;">${patient.lastVisit}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadAppointments() {
+            document.getElementById('appointmentsTab').innerHTML = `
+                <div class="content-card card-${currentTheme}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2 style="font-size: 24px; font-weight: bold;">Appointments</h2>
+                        <button class="btn-primary">+ New Appointment</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${appointments.map(apt => `
+                                <tr>
+                                    <td>${apt.patient}</td>
+                                    <td>${apt.doctor}</td>
+                                    <td>${apt.date}</td>
+                                    <td>${apt.time}</td>
+                                    <td>${apt.type}</td>
+                                    <td>
+                                        <span class="badge ${apt.status === 'Completed' ? 'badge-success' : 'badge-info'}">
+                                            ${apt.status}
+                                        </span>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function loadPatients() {
+            const bgColor = currentTheme === 'dark' ? '#374151' : currentTheme === 'blue' ? '#eff6ff' : '#f9fafb';
+
+            document.getElementById('patientsTab').innerHTML = `
+                <div class="content-card card-${currentTheme}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2 style="font-size: 24px; font-weight: bold;">Patients</h2>
+                        <button class="btn-primary">+ Add Patient</button>
+                    </div>
+                    <div class="patient-grid">
+                        ${patients.map(patient => `
+                            <div style="padding: 24px; background: ${bgColor}; border-radius: 12px;">
+                                <div style="display: flex; align-items: start; gap: 16px;">
+                                    <div style="width: 64px; height: 64px; border-radius: 50%; background: #2563eb; color: white; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 24px;">
+                                        ${patient.name.charAt(0)}
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 8px;">${patient.name}</h3>
+                                        <div style="font-size: 14px; opacity: 0.7; margin-bottom: 4px;">
+                                            👤 ${patient.age} years • ${patient.gender}
+                                        </div>
+                                        <div style="font-size: 14px; opacity: 0.7; margin-bottom: 4px;">
+                                            📞 ${patient.phone}
+                                        </div>
+                                        <div style="font-size: 14px; opacity: 0.7; margin-bottom: 4px;">
+                                            💊 ${patient.condition}
+                                        </div>
+                                        <div style="font-size: 14px; opacity: 0.7;">
+                                            🕐 Last Visit: ${patient.lastVisit}
+                                        </div>
+                                        <button style="margin-top: 12px; color: #2563eb; font-weight: 600; background: none; border: none; cursor: pointer; font-size: 14px;">
+                                            View Full Record →
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadDoctors() {
+            document.getElementById('doctorsTab').innerHTML = `
+                <div class="content-card card-${currentTheme}">
+                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 24px;">Doctors</h2>
+                    <div class="doctor-grid">
+                        ${doctors.map(doctor => `
+                            <div class="doctor-card card-${currentTheme}">
+                                <div class="doctor-avatar">
+                                    ${doctor.name.split(' ')[1].charAt(0)}
+                                </div>
+                                <h3 style="font-size: 18px; font-weight: bold; margin-bottom: 4px;">${doctor.name}</h3>
+                                <p style="font-size: 14px; opacity: 0.7; margin-bottom: 16px;">${doctor.specialization}</p>
+                                <div style="font-size: 14px; margin-bottom: 4px;">
+                                    Experience: ${doctor.experience}
+                                </div>
+                                <div style="font-size: 14px; margin-bottom: 12px;">
+                                    Patients: ${doctor.patients}
+                                </div>
+                                <span class="badge ${doctor.availability === 'Available' ? 'badge-success' : 'badge-info'}">
+                                    ${doctor.availability}
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function loadInventory() {
+            document.getElementById('inventoryTab').innerHTML = `
+                <div class="content-card card-${currentTheme}">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                        <h2 style="font-size: 24px; font-weight: bold;">Medicine Inventory</h2>
+                        <button class="btn-primary">+ Add Medicine</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Medicine Name</th>
+                                <th>Category</th>
+                                <th>Stock</th>
+                                <th>Price (₹)</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${medicines.map(med => `
+                                <tr>
+                                    <td style="font-weight: 500;">${med.name}</td>
+                                    <td>${med.category}</td>
+                                    <td>${med.stock}</td>
+                                    <td>₹${med.price}</td>
+                                    <td>
+                                        <span class="badge ${med.stock > 100 ? 'badge-success' : 'badge-info'}">
+                                            ${med.stock > 100 ? 'In Stock' : 'Low Stock'}
+                                        </span>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function loadSettings() {
+            document.getElementById('settingsTab').innerHTML = `
+                <div class="content-card card-${currentTheme}">
+                    <h2 style="font-size: 24px; font-weight: bold; margin-bottom: 24px;">Settings</h2>
+                    <div style="max-width: 600px;">
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; opacity: 0.8;">Full Name</label>
+                            <input type="text" value="${currentUser.name}" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px;" readonly>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; opacity: 0.8;">Email</label>
+                            <input type="email" value="${currentUser.email}" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px;" readonly>
+                        </div>
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 8px; font-weight: 500; opacity: 0.8;">Role</label>
+                            <input type="text" value="${currentUser.role}" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px;" readonly>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+</body>
